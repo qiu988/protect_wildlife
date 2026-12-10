@@ -8,6 +8,8 @@
 
 ## 功能一览
 
+**关于示例配图**：种子数据的 `image_url` 指向项目自带的 `public/animals/*.jpg`，所以执行完 SQL 图鉴立刻就有配图，不依赖 Storage。后台在「动物管理」里重新上传图片后，该字段会替换成 Supabase Storage 的地址，两者可以共存。想换图直接替换 `public/animals/` 里的同名文件。
+
 **换成自己的轮播图**：把三张照片命名为 `beluga.jpg`、`panda.jpg`、`ibis.jpg`（建议 1920×1080、JPEG）直接覆盖 `public/banner/` 下的同名文件即可；想换文案或增删页数，改 `components/Banner.tsx` 顶部的 `SLIDES` 数组。落地页 Hero 复用 `beluga.jpg`，一并换掉即可。
 
 **前台**
@@ -68,6 +70,7 @@ wildlife-web/
 │  ├─ types.ts                   数据类型
 │  └─ constants.ts               枚举、徽章配色、日期格式化
 ├─ public/banner/                首页轮播照片（beluga 白鲸 / panda 大熊猫 / ibis 朱鹮）
+├─ public/animals/               图鉴示例配图（7 个物种各一张）
 ├─ supabase/schema.sql           建表 + RLS + 存储桶 + 示例数据
 ├─ middleware.ts                 刷新登录态、拦截未登录访问 /admin
 ├─ .env.local.example            环境变量模板
@@ -79,7 +82,8 @@ wildlife-web/
 
 1. 打开 [supabase.com](https://supabase.com) 注册并 **New project**（区域选新加坡或东京，国内访问更快），记下数据库密码。
 2. 左侧 **SQL Editor → New query**，把 `supabase/schema.sql` 全文粘贴执行。
-   脚本会创建 `animals`、`news`、`reports`、`admins` 四张表、`is_admin()` 函数、全部 RLS 策略、`animal-images` 存储桶，并写入 3 条示例动物 + 2 条示例新闻。
+   脚本会创建 `animals`、`news`、`reports`、`admins` 四张表、`is_admin()` 函数、全部 RLS 策略、`animal-images` 存储桶，并写入示例数据：**7 个物种（覆盖 5 个类别、多个保护/濒危等级）、3 条新闻、2 条上报记录**。
+   示例数据用「不存在才插入」的写法，脚本可以重复执行，不会产生重复行。
 3. 左侧 **Authentication → Users → Add user**，填邮箱 + 密码，勾选 *Auto Confirm User*（否则邮箱收不到确认信无法登录）。
    创建后在该用户行复制 **UID**，回到 SQL Editor 执行：
    ```sql
