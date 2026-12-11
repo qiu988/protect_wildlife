@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Banner from '@/components/Banner';
+import AssistantPanel from '@/components/AssistantPanel';
 import AnimalCard from '@/components/AnimalCard';
 import NewsCard from '@/components/NewsCard';
 import { createServerSupabase } from '@/lib/supabase-server';
@@ -132,22 +133,63 @@ export default async function HomePage() {
           )}
         </section>
 
-        {/* 行动号召 */}
-        <section className="relative mt-16 overflow-hidden rounded-2xl bg-forest-700 px-6 py-12 text-center sm:px-12">
-          <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-emerald-400/20 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-emerald-300/10 blur-2xl" />
-          <h3 className="relative text-xl font-black text-white sm:text-2xl">
-            发现违规或需要救助的野生动物？
-          </h3>
-          <p className="relative mx-auto mt-3 max-w-xl text-sm leading-relaxed text-forest-50/90">
-            用一条上报帮它争取时间。支持匿名提交，可上传现场照片。
-          </p>
-          <Link
-            href="/report"
-            className="relative mt-7 inline-block rounded-full bg-white px-7 py-3 text-sm font-bold text-forest-700 transition hover:bg-emerald-200"
-          >
-            立即上报 →
-          </Link>
+        {/* 底部两个模块：上报通道 + 科普助手 */}
+        <section className="mt-16 grid gap-4 lg:grid-cols-2 lg:items-stretch">
+          {/* 模块一：上报 */}
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-forest-700 p-7 sm:p-9">
+            <div className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full bg-emerald-400/20 blur-2xl" />
+            <div className="pointer-events-none absolute -bottom-24 -left-12 h-56 w-56 rounded-full bg-emerald-300/10 blur-2xl" />
+            <span className="pointer-events-none absolute -right-2 bottom-2 select-none text-[110px] font-black leading-none text-white/5">
+              报
+            </span>
+
+            <div className="relative">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-200/80">
+                Report
+              </p>
+              <h3 className="mt-2.5 text-xl font-black leading-snug text-white sm:text-2xl">
+                发现违规，
+                <br className="sm:hidden" />
+                或需要救助的野生动物？
+              </h3>
+              <p className="mt-3 max-w-sm text-xs leading-relaxed text-forest-50/85 sm:text-sm">
+                用一条上报帮它争取时间。支持匿名提交，可上传现场照片，后台核实后流转处理。
+              </p>
+
+              <ul className="mt-6 space-y-2.5">
+                {[
+                  '匿名提交，联系方式可留空',
+                  '上传现场照片，便于核实定位',
+                  '后台核实流转，跟进到「已处理」',
+                ].map((line) => (
+                  <li key={line} className="flex items-center gap-2 text-[11px] text-forest-50/85 sm:text-xs">
+                    <span className="grid h-4 w-4 shrink-0 place-items-center rounded-full bg-white/15 text-[9px]">
+                      ✓
+                    </span>
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="relative mt-7 flex flex-wrap gap-2.5">
+              <Link
+                href="/report"
+                className="rounded-full bg-white px-6 py-2.5 text-xs font-bold text-forest-700 transition hover:bg-emerald-200 sm:text-sm"
+              >
+                违规举报 →
+              </Link>
+              <Link
+                href="/report"
+                className="rounded-full border border-white/35 px-6 py-2.5 text-xs font-bold text-white transition hover:bg-white/10 sm:text-sm"
+              >
+                救助求助
+              </Link>
+            </div>
+          </div>
+
+          {/* 模块二：科普助手 */}
+          <AssistantPanel />
         </section>
       </div>
     </div>

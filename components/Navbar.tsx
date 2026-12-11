@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: '/animals', label: '动物图鉴' },
   { href: '/news', label: '新闻公告' },
   { href: '/report', label: '我要上报' },
+  { href: '/assistant', label: '科普助手' },
   { href: '/', label: '平台介绍' },
 ];
 
