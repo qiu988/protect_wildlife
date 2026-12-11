@@ -24,7 +24,7 @@ export default async function AnimalDetailPage({ params }: { params: { id: strin
     <div className="container-page py-8">
       {/* 面包屑 */}
       <nav className="text-xs text-stone-500">
-        <Link href="/" className="hover:text-forest-600">
+        <Link href="/home" className="hover:text-forest-600">
           首页
         </Link>
         <span className="mx-2">/</span>

@@ -47,7 +47,7 @@ export default function LandingPage() {
             <span className="text-sm font-semibold">野生动物保护科普平台</span>
           </div>
           <Link
-            href="/"
+            href="/home"
             className="rounded-lg border border-white/40 px-4 py-1.5 text-xs font-medium text-white transition hover:bg-white/15"
           >
             进入网站
@@ -85,7 +85,7 @@ export default function LandingPage() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/"
+              href="/animals"
               className="rounded-lg bg-white px-6 py-3 text-sm font-medium text-forest-700 transition hover:bg-white/90"
             >
               开始浏览图鉴 →
@@ -169,7 +169,7 @@ export default function LandingPage() {
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
-              href="/"
+              href="/home"
               className="rounded-lg bg-white px-6 py-3 text-sm font-medium text-stone-800 transition hover:bg-stone-100"
             >
               进入网站首页

@@ -74,7 +74,7 @@ export default function LoginPage() {
 
         <div className="mt-6 border-t border-stone-200 pt-4 text-xs text-stone-500">
           账号由 Supabase Authentication 创建，并在 admins 表中授权。
-          <Link href="/" className="ml-1 text-forest-600 hover:underline">
+          <Link href="/home" className="ml-1 text-forest-600 hover:underline">
             返回首页
           </Link>
         </div>

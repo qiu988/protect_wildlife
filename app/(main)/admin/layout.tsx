@@ -30,7 +30,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           如需开通，请在 Supabase 的 public.admins 表中为你的用户 ID 添加一条记录。
         </p>
         <div className="mt-6 flex justify-center gap-3">
-          <Link href="/" className="btn-ghost">
+          <Link href="/home" className="btn-ghost">
             返回首页
           </Link>
           <Link href="/login" className="btn-primary">
@@ -65,7 +65,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <div className="mt-2 border-t border-stone-200 pt-2">
             <div className="truncate px-3 py-2 text-xs text-stone-400">{user.email}</div>
             <Link
-              href="/"
+              href="/home"
               className="block rounded-lg px-3 py-2 text-sm text-stone-600 transition hover:bg-stone-100"
             >
               查看前台

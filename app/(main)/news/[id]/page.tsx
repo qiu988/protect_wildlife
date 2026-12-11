@@ -17,7 +17,7 @@ export default async function NewsDetailPage({ params }: { params: { id: string 
   return (
     <article className="container-page max-w-3xl py-8">
       <nav className="text-xs text-stone-500">
-        <Link href="/" className="hover:text-forest-600">
+        <Link href="/home" className="hover:text-forest-600">
           首页
         </Link>
         <span className="mx-2">/</span>
