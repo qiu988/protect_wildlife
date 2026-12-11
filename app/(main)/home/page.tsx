@@ -9,10 +9,10 @@ import type { Animal, NewsItem } from '@/lib/types';
 export const dynamic = 'force-dynamic';
 
 const QUICK_LINKS = [
-  { href: '/animals', icon: '鉴', title: '动物图鉴', desc: '按类别与保护等级检索物种资料' },
-  { href: '/news', icon: '闻', title: '新闻公告', desc: '保护动态、政策解读与救助指南' },
-  { href: '/report', icon: '举', title: '违规举报', desc: '发现非法捕猎、交易、投喂行为' },
-  { href: '/report', icon: '救', title: '救助求助', desc: '受伤、受困野生动物紧急求助' },
+  { href: '/animals', icon: '鉴', title: '动物图鉴', desc: '按类别与等级检索物种' },
+  { href: '/news', icon: '闻', title: '新闻公告', desc: '保护动态与救助指南' },
+  { href: '/report', icon: '举', title: '违规举报', desc: '非法捕猎、交易、投喂' },
+  { href: '/report', icon: '救', title: '救助求助', desc: '受伤受困动物紧急求助' },
 ];
 
 export default async function HomePage() {
@@ -47,119 +47,144 @@ export default async function HomePage() {
   ];
 
   return (
-    <div className="container-page space-y-12 py-6 sm:py-8">
-      {/* 轮播 banner */}
+    <div className="bg-stone-50">
+      {/* 全宽轮播：首屏的视觉重心 */}
       <Banner />
 
-      {/* 统计卡片 */}
-      <section className="grid grid-cols-3 gap-3 sm:gap-4">
-        {stats.map((item) => (
-          <div key={item.label} className="card p-4 text-center sm:p-6">
-            <div className="text-2xl font-bold text-forest-700 sm:text-3xl">
-              {item.value}
-              <span className="ml-1 text-sm font-normal text-stone-500">{item.unit}</span>
+      <div className="container-page pb-16">
+        {/* 统计条：压在轮播上，形成层次 */}
+        <section className="relative z-10 -mt-16 grid grid-cols-3 divide-x divide-stone-100 rounded-2xl border border-stone-200 bg-white shadow-[0_18px_40px_-24px_rgba(28,25,23,0.35)]">
+          {stats.map((item) => (
+            <div key={item.label} className="px-4 py-6 text-center sm:py-7">
+              <div className="text-2xl font-black tracking-tight text-stone-900 sm:text-4xl">
+                {item.value}
+                <span className="ml-1 text-xs font-medium text-stone-400">{item.unit}</span>
+              </div>
+              <div className="mt-1.5 text-[11px] tracking-wide text-stone-500 sm:text-xs">
+                {item.label}
+              </div>
             </div>
-            <div className="mt-1 text-xs text-stone-500 sm:text-sm">{item.label}</div>
-          </div>
-        ))}
-      </section>
-
-      {/* 快捷导航 */}
-      <section>
-        <SectionTitle title="快捷入口" subtitle="常用功能一屏直达" />
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {QUICK_LINKS.map((item) => (
-            <Link
-              key={item.title}
-              href={item.href}
-              className="card group p-4 transition hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <div className="grid h-10 w-10 place-items-center rounded-lg bg-forest-50 text-base font-bold text-forest-700">
-                {item.icon}
-              </div>
-              <div className="mt-2 text-sm font-semibold text-stone-800 group-hover:text-forest-700">
-                {item.title}
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-stone-500">{item.desc}</p>
-            </Link>
           ))}
-        </div>
-      </section>
+        </section>
 
-      {/* 最新收录 */}
-      <section>
-        <SectionTitle
-          title="最新收录"
-          subtitle="近期新增的物种资料"
-          moreHref="/animals"
-          moreLabel="查看全部图鉴"
-        />
-        {animals.length > 0 ? (
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {animals.map((animal) => (
-              <AnimalCard key={animal.id} animal={animal} />
+        {/* 快捷入口 */}
+        <section className="mt-16">
+          <SectionTitle eyebrow="Quick access" title="快捷入口" subtitle="常用功能，一屏直达" />
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {QUICK_LINKS.map((item) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                className="group relative overflow-hidden rounded-xl border border-stone-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-forest-500/40 hover:shadow-[0_16px_34px_-22px_rgba(31,79,54,0.6)]"
+              >
+                <span className="grid h-10 w-10 place-items-center rounded-lg bg-forest-50 text-base font-black text-forest-700 transition group-hover:bg-forest-600 group-hover:text-white">
+                  {item.icon}
+                </span>
+                <div className="mt-3 flex items-center gap-1 text-sm font-bold text-stone-800">
+                  {item.title}
+                  <span className="translate-x-0 text-forest-600 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100">
+                    →
+                  </span>
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-stone-500">{item.desc}</p>
+              </Link>
             ))}
           </div>
-        ) : (
-          <EmptyHint text="暂无物种资料，管理员可在后台「动物管理」中新增。" />
-        )}
-      </section>
+        </section>
 
-      {/* 最新资讯 */}
-      <section>
-        <SectionTitle
-          title="新闻公告"
-          subtitle="保护动态与救助指南"
-          moreHref="/news"
-          moreLabel="查看全部"
-        />
-        {newsList.length > 0 ? (
-          <div className="mt-4 flex flex-col gap-3">
-            {newsList.map((item) => (
-              <NewsCard key={item.id} item={item} />
-            ))}
-          </div>
-        ) : (
-          <EmptyHint text="暂无新闻公告。" />
-        )}
-      </section>
+        {/* 最新收录 */}
+        <section className="mt-16">
+          <SectionTitle
+            eyebrow="New arrivals"
+            title="最新收录"
+            subtitle="近期新增的物种资料"
+            moreHref="/animals"
+            moreLabel="查看全部图鉴"
+          />
+          {animals.length > 0 ? (
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {animals.map((animal) => (
+                <AnimalCard key={animal.id} animal={animal} />
+              ))}
+            </div>
+          ) : (
+            <EmptyHint text="暂无物种资料，管理员可在后台「动物管理」中新增。" />
+          )}
+        </section>
 
-      {/* 行动号召 */}
-      <section className="overflow-hidden rounded-2xl bg-forest-600 px-6 py-10 text-center sm:px-12">
-        <h3 className="text-xl font-bold text-white sm:text-2xl">发现违规或需要救助的野生动物？</h3>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-forest-50">
-          用一条上报帮助我们更快处置。支持匿名提交，可上传现场照片。
-        </p>
-        <Link
-          href="/report"
-          className="mt-6 inline-block rounded-lg bg-white px-6 py-2.5 text-sm font-medium text-forest-700 transition hover:bg-forest-50"
-        >
-          立即上报
-        </Link>
-      </section>
+        {/* 最新资讯 */}
+        <section className="mt-16">
+          <SectionTitle
+            eyebrow="Updates"
+            title="新闻公告"
+            subtitle="保护动态与救助指南"
+            moreHref="/news"
+            moreLabel="查看全部"
+          />
+          {newsList.length > 0 ? (
+            <div className="mt-6 flex flex-col gap-3">
+              {newsList.map((item) => (
+                <NewsCard key={item.id} item={item} />
+              ))}
+            </div>
+          ) : (
+            <EmptyHint text="暂无新闻公告。" />
+          )}
+        </section>
+
+        {/* 行动号召 */}
+        <section className="relative mt-16 overflow-hidden rounded-2xl bg-forest-700 px-6 py-12 text-center sm:px-12">
+          <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-emerald-400/20 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-emerald-300/10 blur-2xl" />
+          <h3 className="relative text-xl font-black text-white sm:text-2xl">
+            发现违规或需要救助的野生动物？
+          </h3>
+          <p className="relative mx-auto mt-3 max-w-xl text-sm leading-relaxed text-forest-50/90">
+            用一条上报帮它争取时间。支持匿名提交，可上传现场照片。
+          </p>
+          <Link
+            href="/report"
+            className="relative mt-7 inline-block rounded-full bg-white px-7 py-3 text-sm font-bold text-forest-700 transition hover:bg-emerald-200"
+          >
+            立即上报 →
+          </Link>
+        </section>
+      </div>
     </div>
   );
 }
 
 function SectionTitle({
+  eyebrow,
   title,
   subtitle,
   moreHref,
   moreLabel,
 }: {
+  eyebrow?: string;
   title: string;
   subtitle?: string;
   moreHref?: string;
   moreLabel?: string;
 }) {
   return (
-    <div className="flex items-end justify-between gap-4">
+    <div className="flex items-end justify-between gap-4 border-b border-stone-200 pb-4">
       <div>
-        <h2 className="text-lg font-bold text-stone-800 sm:text-xl">{title}</h2>
+        {eyebrow && (
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-forest-600/80">
+            {eyebrow}
+          </p>
+        )}
+        <h2 className="mt-1.5 text-lg font-black tracking-tight text-stone-900 sm:text-2xl">
+          {title}
+        </h2>
         {subtitle && <p className="mt-1 text-xs text-stone-500 sm:text-sm">{subtitle}</p>}
       </div>
       {moreHref && (
-        <Link href={moreHref} className="shrink-0 text-xs text-forest-600 hover:underline sm:text-sm">
+        <Link
+          href={moreHref}
+          className="shrink-0 rounded-full border border-stone-200 bg-white px-4 py-1.5 text-xs text-stone-600 transition hover:border-forest-500/40 hover:text-forest-700 sm:text-sm"
+        >
           {moreLabel} →
         </Link>
       )}
@@ -169,7 +194,7 @@ function SectionTitle({
 
 function EmptyHint({ text }: { text: string }) {
   return (
-    <div className="mt-4 rounded-xl border border-dashed border-stone-300 bg-white p-8 text-center text-sm text-stone-500">
+    <div className="mt-6 rounded-xl border border-dashed border-stone-300 bg-white p-8 text-center text-sm text-stone-500">
       {text}
     </div>
   );

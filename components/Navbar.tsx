@@ -5,11 +5,11 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
 const NAV_LINKS = [
-  { href: '/', label: '首页' },
+  { href: '/home', label: '首页' },
   { href: '/animals', label: '动物图鉴' },
   { href: '/news', label: '新闻公告' },
   { href: '/report', label: '我要上报' },
-  { href: '/landing', label: '平台介绍' },
+  { href: '/', label: '平台介绍' },
 ];
 
 export default function Navbar() {
