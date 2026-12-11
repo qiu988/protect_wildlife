@@ -1,31 +1,88 @@
 import Link from 'next/link';
 import DeleteButton from '@/components/DeleteButton';
+import Pagination from '@/components/Pagination';
 import { createServerSupabase } from '@/lib/supabase-server';
 import type { Animal } from '@/lib/types';
-import { PROTECTION_BADGE, formatDate } from '@/lib/constants';
+import { ANIMAL_CATEGORIES, PROTECTION_BADGE, formatDate } from '@/lib/constants';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AdminAnimalsPage() {
-  const supabase = createServerSupabase();
-  const { data } = await supabase
-    .from('animals')
-    .select('id, name, category, protection_level, endangered_level, image_url, updated_at')
-    .order('created_at', { ascending: false });
+const PAGE_SIZE = 10;
 
+type SearchParams = Record<string, string | string[] | undefined>;
+
+function pick(params: SearchParams, key: string) {
+  const value = params[key];
+  return (Array.isArray(value) ? value[0] : value) ?? '';
+}
+
+export default async function AdminAnimalsPage({ searchParams }: { searchParams: SearchParams }) {
+  const supabase = createServerSupabase();
+
+  const keyword = pick(searchParams, 'q').trim();
+  const category = pick(searchParams, 'category');
+  const page = Math.max(1, Number(pick(searchParams, 'page')) || 1);
+
+  // 名称模糊搜索 + 类别筛选，分页在数据库侧完成，只取当前页
+  let query = supabase
+    .from('animals')
+    .select('id, name, category, protection_level, endangered_level, image_url, updated_at', {
+      count: 'exact',
+    })
+    .order('created_at', { ascending: false })
+    .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
+
+  if (keyword) query = query.ilike('name', `%${keyword}%`);
+  if (category) query = query.eq('category', category);
+
+  const { data, count } = await query;
   const animals = (data ?? []) as Animal[];
+  const total = count ?? 0;
+  const filtered = Boolean(keyword || category);
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-stone-800">动物管理</h1>
-          <p className="mt-1 text-sm text-stone-500">共 {animals.length} 条资料</p>
+          <p className="mt-1 text-sm text-stone-500">
+            共 {total} 条资料
+            {filtered && <span className="text-stone-400">（已筛选）</span>}
+          </p>
         </div>
         <Link href="/admin/animals/new" className="btn-primary">
           + 新增动物
         </Link>
       </div>
+
+      {/* 搜索与筛选：GET 表单，刷新后条件还在地址栏里，方便分享和回退 */}
+      <form action="/admin/animals" className="card flex flex-wrap items-center gap-2 p-3">
+        <input
+          name="q"
+          defaultValue={keyword}
+          placeholder="按名称搜索，如：雪豹"
+          className="input h-9 min-w-[180px] flex-1 !py-1.5 text-sm"
+        />
+        <select name="category" defaultValue={category} className="input h-9 w-auto !py-1.5 text-sm">
+          <option value="">全部类别</option>
+          {ANIMAL_CATEGORIES.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </select>
+        <button type="submit" className="btn-primary h-9 !py-1.5 text-sm">
+          搜索
+        </button>
+        {filtered && (
+          <Link
+            href="/admin/animals"
+            className="rounded-lg border border-stone-200 px-3 py-1.5 text-xs text-stone-600 transition hover:border-stone-300"
+          >
+            重置
+          </Link>
+        )}
+      </form>
 
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
@@ -90,9 +147,17 @@ export default async function AdminAnimalsPage() {
 
         {animals.length === 0 && (
           <p className="px-4 py-10 text-center text-sm text-stone-500">
-            还没有动物资料，点击右上角「新增动物」开始录入。
+            {filtered ? '没有匹配的物种，换个关键词试试。' : '还没有动物资料，点击右上角「新增动物」开始录入。'}
           </p>
         )}
+
+        <Pagination
+          page={page}
+          pageSize={PAGE_SIZE}
+          total={total}
+          basePath="/admin/animals"
+          params={{ q: keyword, category }}
+        />
       </div>
     </div>
   );
