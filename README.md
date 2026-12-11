@@ -83,7 +83,7 @@ wildlife-web/
 
 1. 打开 [supabase.com](https://supabase.com) 注册并 **New project**（区域选新加坡或东京，国内访问更快），记下数据库密码。
 2. 左侧 **SQL Editor → New query**，把 `supabase/schema.sql` 全文粘贴执行。
-   脚本会创建 `animals`、`news`、`reports`、`admins` 四张表、`is_admin()` 函数、全部 RLS 策略、`animal-images` 存储桶，并写入示例数据：**7 个物种（覆盖 5 个类别、多个保护/濒危等级）、3 条新闻、2 条上报记录**。
+   脚本会创建 `animals`、`news`、`reports`、`admins` 四张表、`is_admin()` 函数、全部 RLS 策略、`animal-images` 存储桶，并写入示例数据：**18 个物种（覆盖哺乳类、鸟类、爬行类、两栖类、鱼类、昆虫、其他 7 个类别）、9 条新闻、2 条上报记录**。
    示例数据用「不存在才插入」的写法，脚本可以重复执行，不会产生重复行。
 3. 左侧 **Authentication → Users → Add user**，填邮箱 + 密码，勾选 *Auto Confirm User*（否则邮箱收不到确认信无法登录）。
    创建后在该用户行复制 **UID**，回到 SQL Editor 执行：

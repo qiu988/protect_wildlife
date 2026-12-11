@@ -45,6 +45,11 @@ const SPECIES = [
   { name: '大鲵', alias: '娃娃鱼', image: '/animals/salamander.jpg', level: '国家二级', risk: '极危' },
   { name: '丹顶鹤', alias: '仙鹤', image: '/animals/crane.jpg', level: '国家一级', risk: '易危' },
   { name: '中华鲟', alias: '水中大熊猫', image: '/animals/sturgeon.jpg', level: '国家一级', risk: '极危' },
+  { name: '雪豹', alias: '雪山之王', image: '/animals/snow_leopard.jpg', level: '国家一级', risk: '易危' },
+  { name: '绿孔雀', alias: '越鸟', image: '/animals/green_peafowl.jpg', level: '国家一级', risk: '极危' },
+  { name: '滇金丝猴', alias: '雪山精灵', image: '/animals/snub_monkey.jpg', level: '国家一级', risk: '濒危' },
+  { name: '金斑喙凤蝶', alias: '蝶中皇后', image: '/animals/birdwing.jpg', level: '国家一级', risk: '濒危' },
+  { name: '中国鲎', alias: '马蹄蟹', image: '/animals/horseshoe_crab.jpg', level: '国家二级', risk: '濒危' },
 ];
 
 export default function LandingPage() {

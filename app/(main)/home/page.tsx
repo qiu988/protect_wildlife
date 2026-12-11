@@ -28,7 +28,7 @@ export default async function HomePage() {
       .from('animals')
       .select('*')
       .order('created_at', { ascending: false })
-      .limit(3),
+      .limit(6),
     supabase
       .from('news')
       .select('*')

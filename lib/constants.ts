@@ -28,12 +28,13 @@ export const ENDANGERED_LEVELS = [
 ] as const;
 
 // 保护等级徽章配色
+// 用实色：卡片徽章压在照片上也能看清
 export const PROTECTION_BADGE: Record<string, string> = {
-  国家一级: 'bg-red-50 text-red-700 ring-1 ring-red-200',
-  国家二级: 'bg-orange-50 text-orange-700 ring-1 ring-orange-200',
-  三有动物: 'bg-amber-50 text-amber-700 ring-1 ring-amber-200',
-  省级重点: 'bg-sky-50 text-sky-700 ring-1 ring-sky-200',
-  未列入: 'bg-stone-100 text-stone-600 ring-1 ring-stone-200',
+  国家一级: 'bg-red-600 text-white',
+  国家二级: 'bg-orange-500 text-white',
+  三有动物: 'bg-amber-500 text-white',
+  省级重点: 'bg-sky-600 text-white',
+  未列入: 'bg-stone-600 text-white',
 };
 
 // 濒危等级徽章配色
