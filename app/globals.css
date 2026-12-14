@@ -46,8 +46,20 @@
 .hero-zoom {
   animation: kenburns 24s ease-in-out infinite alternate;
 }
+
+/* 首屏背景视频：极缓慢推近，让静止画面也有呼吸感，同时避免和视频本身运镜打架 */
+.hero-media {
+  animation: kenburns 40s ease-in-out infinite alternate;
+}
+
+/* 背景整体压暗：鲸鱼是深色剪影，海面水花偏亮，压一档后白色标题才稳 */
+.hero-media,
+.hero-zoom {
+  filter: brightness(0.88) contrast(1.04) saturate(0.98);
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero-zoom {
+  .hero-zoom,
+  .hero-media {
     animation: none;
   }
 }

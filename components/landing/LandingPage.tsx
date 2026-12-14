@@ -57,6 +57,22 @@ export default function LandingPage() {
   // 首屏数据条：读库里的真实数量，读不到时用示例数据兜底
   const [counts, setCounts] = useState({ species: 7, categories: 5 });
 
+  // 背景视频只在宽屏 + 用户没要求减弱动效时才加载：手机端省流量，也避免 iOS 自动播放的坑
+  const [showVideo, setShowVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 768px)');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setShowVideo(wide.matches && !calm.matches);
+    update();
+    wide.addEventListener('change', update);
+    calm.addEventListener('change', update);
+    return () => {
+      wide.removeEventListener('change', update);
+      calm.removeEventListener('change', update);
+    };
+  }, []);
+
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -115,13 +131,29 @@ export default function LandingPage() {
     <div className="bg-stone-950">
       {/* ============ 首屏 ============ */}
       <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
+        {/* 首屏背景：桌面用鲸鱼跃出水面的视频，小屏/减弱动效时回落到静态白鲸图 */}
         <img
           src="/banner/beluga.jpg"
           alt="深海中游动的白鲸"
           className="hero-zoom absolute inset-0 h-full w-full object-cover"
         />
+        {showVideo && (
+          <video
+            className={`hero-media absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+              videoReady ? 'opacity-100' : 'opacity-0'
+            }`}
+            src="/hero/whale-jump.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            onCanPlay={() => setVideoReady(true)}
+          />
+        )}
         {/* 遮罩：压暗 + 顶部导航可读 */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/88 via-black/55 to-black/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-transparent to-black/60" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-stone-950 to-transparent" />
 
@@ -153,7 +185,7 @@ export default function LandingPage() {
               Wildlife Conservation · 课程实训项目
             </p>
 
-            <h1 className="reveal mt-7 text-[2.6rem] font-black leading-[1.05] tracking-tight text-white sm:text-6xl md:text-7xl" style={{ ['--reveal-delay' as string]: '80ms' }}>
+            <h1 className="reveal mt-7 text-[2.6rem] font-black leading-[1.05] tracking-tight text-white [text-shadow:0_4px_32px_rgba(0,0,0,0.65)] sm:text-6xl md:text-7xl" style={{ ['--reveal-delay' as string]: '80ms' }}>
               认识它，
               <br />
               才能更好地
@@ -162,7 +194,7 @@ export default function LandingPage() {
             </h1>
 
             <p
-              className="reveal mt-7 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base"
+              className="reveal mt-7 max-w-xl text-sm leading-relaxed text-white/85 [text-shadow:0_2px_16px_rgba(0,0,0,0.75)] sm:text-base"
               style={{ ['--reveal-delay' as string]: '180ms' }}
             >
               一个面向公众的野生动物保护科普平台：用能读懂的物种图鉴普及知识，
