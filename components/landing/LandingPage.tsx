@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import SpeciesRail from './SpeciesRail';
 
 // 落地页：面向首次访问者的产品介绍页（纯静态，不依赖数据库）
 // 动效说明：滚动进入视口时给 .reveal 元素加 .is-in，全部走 CSS transition，不引入额外动画库
@@ -230,45 +231,8 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* 横向滚动的物种卡片 */}
-        <div
-          className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pr-5 pb-6 sm:pr-8"
-          style={{
-            // 左侧留白与正文容器对齐，同时让卡片向右出血
-            paddingLeft: 'max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem))',
-            scrollPaddingLeft: 'max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem))',
-          }}
-        >
-          {SPECIES.map((s, i) => (
-            <article
-              key={s.name}
-              className="reveal group relative w-[74%] shrink-0 snap-start overflow-hidden rounded-2xl bg-stone-900 ring-1 ring-white/10 sm:w-[300px]"
-              style={{ ['--reveal-delay' as string]: `${i * 70}ms` }}
-            >
-              <div className="relative h-[300px] sm:h-[340px]">
-                <img
-                  src={s.image}
-                  alt={s.name}
-                  className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
-                <span className="absolute left-4 top-4 rounded-full bg-red-500/90 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white">
-                  {s.risk}
-                </span>
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <p className="text-[11px] tracking-wide text-emerald-300/90">{s.level}</p>
-                  <h3 className="mt-1 text-lg font-bold text-white">{s.name}</h3>
-                  <p className="mt-0.5 text-[11px] text-white/55">{s.alias}</p>
-                </div>
-              </div>
-            </article>
-          ))}
-          <div className="w-1 shrink-0" />
-        </div>
-
-        <p className="mx-auto w-full max-w-6xl px-5 pb-6 text-[11px] text-stone-500 sm:px-8">
-          ← 左右滑动查看全部物种
-        </p>
+        {/* 横向滚动的物种卡片 + 滑动条 */}
+        <SpeciesRail items={SPECIES} />
       </section>
 
       {/* ============ 数据冲击 ============ */}
