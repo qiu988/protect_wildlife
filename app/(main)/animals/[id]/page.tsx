@@ -6,8 +6,9 @@ import { ENDANGERED_BADGE, PROTECTION_BADGE, formatDate } from '@/lib/constants'
 
 export const dynamic = 'force-dynamic';
 
-// 详情页展示的正文段落配置
+// 详情页展示的正文段落配置：分布与习性放前面，是访客最想先看的两块
 const SECTIONS: { key: keyof Animal; title: string; icon: string }[] = [
+  { key: 'distribution', title: '分布区域', icon: '域' },
   { key: 'habits', title: '生活习性', icon: '习' },
   { key: 'threats', title: '生存威胁', icon: '威' },
   { key: 'measures', title: '保护措施', icon: '护' },
@@ -76,16 +77,15 @@ export default async function AnimalDetailPage({ params }: { params: { id: strin
             <Row label="类别" value={animal.category} />
             <Row label="保护等级" value={animal.protection_level} />
             <Row label="濒危等级" value={animal.endangered_level} />
-            <Row label="分布区域" value={animal.distribution || '暂无资料'} />
             <Row label="资料更新" value={formatDate(animal.updated_at)} />
           </dl>
         </div>
       </div>
 
       {/* 科普正文 */}
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
         {SECTIONS.map((section) => (
-          <section key={section.title} className="card p-5">
+          <section key={section.title} className="card p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-base font-semibold text-stone-800">
               <span className="grid h-6 w-6 place-items-center rounded bg-forest-50 text-[11px] font-bold text-forest-700">
                 {section.icon}
