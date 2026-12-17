@@ -59,18 +59,12 @@ export default function LandingPage() {
 
   // 背景视频只在宽屏 + 用户没要求减弱动效时才加载：手机端省流量，也避免 iOS 自动播放的坑
   const [showVideo, setShowVideo] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
   useEffect(() => {
     const wide = window.matchMedia('(min-width: 768px)');
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setShowVideo(wide.matches && !calm.matches);
+    const update = () => setShowVideo(wide.matches);
     update();
     wide.addEventListener('change', update);
-    calm.addEventListener('change', update);
-    return () => {
-      wide.removeEventListener('change', update);
-      calm.removeEventListener('change', update);
-    };
+    return () => wide.removeEventListener('change', update);
   }, []);
 
   useEffect(() => {
@@ -138,18 +132,18 @@ export default function LandingPage() {
           className="hero-zoom absolute inset-0 h-full w-full object-cover"
         />
         {showVideo && (
+          // 不再用 onCanPlay 开关显隐：视频命中缓存时该事件可能在 React 绑定前就触发完，
+          // 会导致视频层永远透明。改为一直可见 + poster 兜底，未加载出来时显示 poster 静帧。
           <video
-            className={`hero-media absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-              videoReady ? 'opacity-100' : 'opacity-0'
-            }`}
+            className="hero-media absolute inset-0 h-full w-full object-cover"
             src="/hero/whale-jump.mp4"
+            poster="/banner/beluga.jpg"
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
             aria-hidden="true"
-            onCanPlay={() => setVideoReady(true)}
           />
         )}
         {/* 遮罩：压暗 + 顶部导航可读 */}
